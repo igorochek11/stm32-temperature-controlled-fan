@@ -64,6 +64,6 @@ I copied these readings from the terminal in the video. The horizontal axis show
 
 ## Demonstration
 
-[Watch the 35-second demo or download the MP4](demo.mp4)
+[Watch the full 55-second demo with audio or download the MP4](demo.mp4)
 
 The fan starts with the green indicator on the board. Near the end, PuTTY shows the command change to OFF and the camera returns to the stopped fan.
