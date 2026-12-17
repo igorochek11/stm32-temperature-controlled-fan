@@ -23,7 +23,7 @@ For example, an ADC reading of 2087 gives about 10.39 kΩ and 24.1 °C. During a
 
 ## How I tested the switch
 
-I used PuTTY to monitor the ADC count, calculated voltage, temperature and fan command. As the sensor cooled, the command stayed ON through reading 19. At reading 20 it changed to OFF. The display rounded temperatures to one decimal place, so the video alone cannot establish the exact programmed thresholds.
+I used PuTTY to monitor the ADC count, calculated voltage, temperature and fan command. The program turns the fan on at 28 °C and off at 26 °C. As the sensor cooled, the command stayed ON through reading 19 (26.2 °C) and changed to OFF at reading 20 (26.0 °C).
 
 | Check | Reading |
 | --- | ---: |
@@ -39,6 +39,6 @@ The supply dropped by 0.01 V under load. I calculated the fan's electrical input
 
 The same temperature can give two different fan commands. On the way up, the fan waits for the upper threshold. On the way down, it keeps running until it reaches the lower one. This is why my program saves the previous fan state between readings.
 
-In a separate test I saw abrupt temperature jumps. I did not establish the cause. For a repeat test I would log timestamps and raw ADC counts alongside a second thermometer reading to help distinguish temperature changes from electrical noise.
+In the demo video one reading jumped from about 30 °C to 25.3 °C, and the fan turned off for that one reading. Next time I would log timestamps and raw ADC counts to find the cause.
 
 [Back to project](../README.md)

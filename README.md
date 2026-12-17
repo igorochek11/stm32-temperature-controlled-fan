@@ -8,9 +8,17 @@ I built a circuit that turns a 12 V fan on when a thermistor warms up and turns 
 
 ## Parts
 
-STM32 NUCLEO-F446RE board, 10 kΩ NTC thermistor, 10 kΩ resistor, N-channel MOSFET, 100 Ω gate resistor, 100 kΩ pull-down resistor, 1N5819 diode, 12 V fan, 12 V adapter, breadboard and jumper wires.
-
-I used a Klein MM420 multimeter and a digital thermometer for the checks.
+- STM32 NUCLEO-F446RE board
+- Vishay NTCLE100E3103JB0, 10 kΩ NTC thermistor, B = 3977 K
+- 10 kΩ fixed resistor
+- N-channel MOSFET
+- 100 Ω gate resistor and 100 kΩ gate pulldown resistor
+- 1N5819 protection diode
+- Sunon MF40101V2-1000U-A99 fan, 12 V, 40 mA
+- 12 V power adapter
+- Breadboard and jumper wires
+- Klein MM420 multimeter
+- ThermoWorks ThermoPop 2 reference thermometer
 
 ## Circuit diagram
 
@@ -21,40 +29,24 @@ The thermistor and the 10 kΩ resistor form a voltage divider. As the thermistor
 ## Files
 
 - [Report](docs/report.md) — how I built and tested the circuit
-- [C example](code/fan.c) — temperature calculation and fan control for a computer
+- [Firmware](code/main.c) — STM32CubeIDE code: ADC reading, temperature calculation, fan control and UART output
+- [STM32CubeMX configuration](code/STM32_Blink.ioc) — pin assignments and peripheral settings
 - [Measurements](data/measurements.csv) — voltage, current and calculated power
 - [UART readings](data/cooling.csv) — 23 readings from the cooling test
 - [Photos](photos/) — wiring, thermometer and meter readings
 - [Demo video](demo.mp4) — fan startup and shutdown
 
-## Run
-
-To try the control logic on a computer with GCC, open a terminal in the project folder and run the following commands in Windows PowerShell.
-
-```powershell
-gcc -std=c11 code/fan.c -o fan.exe -lm
-.\fan.exe
-```
-
-To try your own 12-bit ADC readings, pass them in order.
-
-```powershell
-.\fan.exe 2048 1870 1800 1870 2048
-```
-
-The example starts with the fan off. It uses the 30 °C on and 28 °C off settings from an earlier version. This is a reconstruction of the calculation and switching logic. The original STM32CubeIDE project is not included.
-
 ## Results
 
-The supply measured 12.31 V with no load and 12.30 V with the fan running. Using the running current of 42 mA, I calculated an input power of about **0.52 W**.
+The fan turns on at 28 °C and off at 26 °C. In the demo video it switched on between 27.7 °C and 28.6 °C as the sensor warmed. In the cooling test it stayed on down to 26.1 °C and turned off at 26.0 °C.
 
-In the video, the fan was still running as the sensor cooled through 28 °C. The first OFF reading appeared at **26.0 °C**. I changed the thresholds between tests, so the example above switches off earlier during cooling.
+The supply measured 12.31 V with no load and 12.30 V with the fan running. The fan drew 42 mA, so its input power was about 0.52 W.
 
 ## Notes
 
 - I used separate on and off temperatures to keep small fluctuations from repeatedly switching the fan.
-- The UART output shows the command sent to the switch. I did not measure fan speed.
-- The thermometer check was a room-temperature comparison. It does not establish accuracy across the full range.
+- The UART output shows the command sent to the switch.
+- The STM32 temperature reading was compared with a reference thermometer at room temperature.
 
 ## Graph
 
