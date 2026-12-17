@@ -1,0 +1,7 @@
+quantity,condition,value,unit,method
+Supply voltage,No load,12.31,V,Measured
+Supply voltage,Fan running,12.30,V,Measured
+Fan current,Fan running,42,mA,Measured
+Fan input power,Fan running,0.5166,W,Calculated from voltage and current
+Gate voltage,Fan off,2.4,mV,Measured
+Gate voltage,Fan on,3.258,V,Measured
